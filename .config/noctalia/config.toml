@@ -16,16 +16,16 @@
 
 [shell]
 font_family = "JetBrainsMono Nerd Font"
-launcher_categories = false       # category filters, Tab toggles while open
-launcher_show_icons = true
-launcher_compact = true         # smaller icons, tighter rows, no subtitles
-launcher_session_search = true  # fold session actions into plain search vs. requiring /session
+launcher.categories = false       # category filters, Tab toggles while open
+launcher.show_icons = true
+launcher.layout = "simple"         # smaller icons, tighter rows, no subtitles
+launcher.session.search = true  # fold session actions into plain search vs. requiring /session
 launcher_sort_by_usage = true
-
 
 [lockscreen]
 show_media = false
 show_weather = false
+transition = []
 
 [theme]
 mode           = "dark"

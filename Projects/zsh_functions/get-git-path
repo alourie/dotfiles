@@ -1,0 +1,5 @@
+# vim: filetype=zsh
+p=$(git rev-parse --show-toplevel 2>/dev/null)
+if [ $? -eq 0 ]; then
+    basename ${p}
+fi
