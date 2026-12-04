@@ -69,6 +69,8 @@ alias free="free -mt"
 alias psa="ps auxf"
 alias psgrep="ps aux | grep -v grep | grep -i -e VSZ -e"
 alias ddd='date +"%B %d, %Y" | wl-copy -n'   # single quotes: evaluated on use, not at shell start
+alias run-pi='run -it --userns=keep-id --network host -e PI_CLIPBOARD_OSC52=1 -v /tmp:/temp_workspace -v ~/Projects/pi/agent:/home/agent/.pi/agent pi:1'
+alias run-pi-with='run -it --userns=keep-id --network host -e PI_CLIPBOARD_OSC52=1 -v /tmp:/temp_workspace -v ~/Projects/pi/agent:/home/agent/.pi/agent -v $(pwd):/workspace pi:1'
 
 # fix obvious typos
 alias cd..='cd ..'
@@ -187,8 +189,23 @@ for _s in '^[[F' '^[OF'; do bindkey "$_s" end-of-line;       done
 unset _s
 bindkey '^[[3~'   delete-char
 bindkey '^[[Z'    reverse-menu-complete
-bindkey '^[[1;5C' forward-word
-bindkey '^[[1;5D' backward-word
+
+# Word boundaries for ZLE word movement (ctrl+arrows, alt+f/b, ctrl+w, alt+d).
+# Default WORDCHARS is: *?_-.[]~=/&;!#$%^(){}<>  -- '/' is a word char, so a whole
+# path is jumped as one word. Whatever you leave here is what counts as "inside a word".
+WORDCHARS='*?_-.[]~=&;!#$%^(){}<>'   # '/' is now a boundary; '.', '-' stay inside words
+# WORDCHARS='_'                      # stricter alternative: stop at every punctuation
+
+# Ctrl+arrows: the sequence differs per terminal (xterm-style, application-cursor
+# mode, kitty's CSI-u form), so bind them all - unused ones are harmless.
+for _s in '^[[1;5C' '^[[1;5c'; do bindkey "$_s" forward-word;  done
+for _s in '^[[1;5D' '^[[1;5d'; do bindkey "$_s" backward-word; done
+unset _s
+# If ctrl+arrows ever stop working, find what the terminal actually sends:
+#   cat -v   then press ctrl+right  ->  bindkey that exact string
+# Alternative semantics (shell word splitting, always stops at metacharacters):
+#   bindkey '^[[1;5C' shell-forward-word
+#   bindkey '^[[1;5D' shell-backward-word
 bindkey '^X^E'    edit-command-line
 bindkey ' '       magic-space
 # bindkey '^U'      backward-kill-line
@@ -268,3 +285,6 @@ add-zsh-hook chpwd update-tmux-pane
 
 # PROFILING
 # zprof
+
+# opencode
+export PATH=/home/alourie/.opencode/bin:$PATH
