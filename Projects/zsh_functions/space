@@ -1,0 +1,7 @@
+# vim: filetype=zsh
+
+# Check where space was touched in the last $1 days (or 4 by default)
+days=${1:-4}
+
+echo "Checking the waste in the last $days days"
+dust -s -c -p -M -${1:-4}

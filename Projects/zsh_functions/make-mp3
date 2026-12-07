@@ -1,0 +1,12 @@
+# vim:ft=zsh
+
+gio copy --progress /run/user/1000/gvfs/cdda:host=sr0/* .
+for i in 1 2 3 4 5 6 7 8 9; do 
+    if [ -f "Track $i.wav" ]; then
+        mv "Track $i.wav" "Track 0$i.wav"
+    fi
+done
+for f in *.wav; do ffmpeg -i "$f" -c:a libmp3lame -q:a 2 "${f/%wav/mp3}"; done
+rm -rf *wav
+notify-send "music all done" -t 3000
+paplay /usr/lib/slack/resources/calls_confirmation_v2.mp3
