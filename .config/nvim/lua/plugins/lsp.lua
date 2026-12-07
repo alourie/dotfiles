@@ -10,7 +10,7 @@ return {
 					-- You can customize some of the format options for the filetype (:help conform.format)
 					rust = { "rustfmt", lsp_format = "fallback" },
 					go = { "gofmt" },
-					terraform = { "terraform_fmt" },
+					terraform = { "terraform_fmt", lsp_format = "fallback" },
 					-- Conform will run the first available formatter
 					-- javascript = { "prettierd", "prettier", stop_after_first = true },
 				},
@@ -115,6 +115,7 @@ return {
 				},
 			}
 
+			local util = require("lspconfig.util")
 			local ensure_installed = vim.tbl_keys(servers or {})
 			vim.list_extend(ensure_installed, {
 				"lua_ls",
@@ -136,6 +137,13 @@ return {
 							server.capabilities.hoverProvider = false
 						elseif server_name == "ruff" then
 							server.capabilities.hoverProvider = false
+						elseif server_name == "terraformls" then
+							-- terraformls hover/format need provider schemas and a complete
+							-- workspace index, which is where the timeouts come from.
+							server.capabilities.hoverProvider = false
+							-- Index one root module, not the whole deployments monorepo.
+							server.root_dir = util.root_pattern(".terraform.lock.hcl", ".terraform", "main.tf", ".git")
+							require("lspconfig")[server_name].setup(server)
 						elseif server_name == "pylsp" then
 							require("lspconfig")[server_name].setup({
 								settings = {

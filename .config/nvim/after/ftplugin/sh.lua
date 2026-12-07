@@ -1,1 +1,1 @@
-vim.opt.ft = "bash" -- force .tf to be terraform
+vim.opt_local.ft = "bash" -- was leaking the global &filetype across buffers

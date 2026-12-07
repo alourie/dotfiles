@@ -40,8 +40,10 @@ vim.api.nvim_create_autocmd({ "FileType" }, {
 	end,
 })
 
+-- Format on save. Use conform for anything that has an external formatter
+-- (terraform: `terraform fmt` is ~ms, terraformls' formatting handler is not).
 vim.api.nvim_create_autocmd({ "BufWritePre" }, {
-	pattern = { "*.rs", "*.lua", "*.tf", "*.py" },
+	pattern = { "*.rs", "*.lua", "*.py" },
 	callback = function()
 		vim.lsp.buf.format()
 	end,
@@ -119,7 +121,9 @@ vim.api.nvim_create_autocmd({ "LspAttach" }, {
 			signs = {
 				active = true,
 			},
-			update_in_insert = true,
+			-- Don't churn diagnostics while typing: big terraform workspaces are
+			-- single-threaded and every request queues behind the index rebuild.
+			update_in_insert = client.name ~= "terraformls",
 			underline = true,
 			severity_sort = true,
 			float = {

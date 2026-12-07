@@ -36,7 +36,7 @@ vim.opt.termguicolors = true -- set term gui colors (most terminals support this
 vim.opt.timeoutlen = 1000 -- time to wait for a mapped sequence to complete (in milliseconds)
 vim.opt.undodir = os.getenv("HOME") .. "/.config/nvim/undodir"
 vim.opt.undofile = true -- enable persistent undo
-vim.opt.updatetime = 50 -- faster completion (4000ms default)
+vim.opt.updatetime = 300 -- diagnostics/idle flush; 50 was a request storm for slow servers (4000ms default)
 vim.opt.whichwrap:append("<,>,[,],h,l")
 vim.opt.wrap = false -- display lines as one long line
 vim.opt.writebackup = false -- if a file is being edited by another program (or was written to file while editing with another program), it is not allowed to be edited
