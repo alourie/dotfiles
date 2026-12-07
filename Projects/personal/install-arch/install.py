@@ -1,9 +1,17 @@
 import getpass
+import json
 import os
 import subprocess
+from pathlib import Path
 
 paru_list: list(str) = []
 pacman_list: list(str) = []
+
+pkg_path = os.path.join(Path(__file__).resolve(), "machine_packages.json")
+if os.path.exists(pkg_path):
+    packages = json.load(pkg_path)
+    paru_list.extend(packages.paru)
+    pacman_list.extend(packages.pacman)
 
 #   terminal/basic
 pacman_list.extend(
